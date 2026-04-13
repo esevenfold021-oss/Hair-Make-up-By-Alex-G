@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hair & Make up By Alex G. | Premium Beauty Home Service</title>
+    <meta name="description" content="Certified makeup artists and beauty therapists bringing the full salon experience directly to your home in the Philippines.">
+    
+    <style>
+        /* CSS Variables & Theme Definitions */
+        :root {
+            /* Light Mode (Default) */
+            --primary: #C2185B; /* Deep Rose */
+            --primary-hover: #A0144B;
+            --secondary: #D4A853; /* Soft Gold */
+            --bg-main: #FFF8F2; /* Cream White */
+            --bg-alt: #FBCFB0; /* Blush Peach */
+            --text-main: #6B2737; /* Deep Plum */
+            --text-muted: #8D6E63; /* Warm Taupe */
+            --surface: #FAF3EC; /* Ivory */
+            --surface-card: #FFFFFF;
+            --border: #E8D8CD;
+            --success: #2E7D32;
+            --error: #D32F2F;
+            
+            /* Typography */
+            --font-head: Georgia, "Times New Roman", serif;
+            --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            
+            /* Spacing & Radii */
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-pill: 50px;
+            --spacing-section: 80px;
+            
+            /* Transitions */
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Dark Mode Support */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-main: #1A0A10;
+                --bg-alt: #2D1420;
+                --text-main: #FFF8F2;
+                --text-muted: #D4A853;
+                --surface: #3E1E2B;
+                --surface-card: #2D1420;
+                --border: #4A2B38;
+                --primary: #D84B7D;
+                --primary-hover: #F06A9C;
+            }
+        }
+
+        /* Reset & Base Styles */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-body); background-color: var(--bg-main); color: var(--text-main); line-height: 1.6; overflow-x: hidden; }
+        h1, h2, h3, h4, h5, h6 { font-family: var(--font-head); font-weight: normal; color: var(--text-main); }
+        a { color: inherit; text-decoration: none; transition: var(--transition); }
+        button { font-family: var(--font-body); cursor: pointer; border: none; background: none; transition: var(--transition); }
+        img, svg { max-width: 100%; height: auto; }
+        ul { list-style: none; }
+
+        /* Utility Classes */
+        .container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+        .text-center { text-align: center; }
+        .flex { display: flex; }
+        .grid { display: grid; }
+        .hidden { display: none !important; }
+        .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* Buttons */
+        .btn { display: inline-flex; align-items: center; justify-content: center; padding: 14px 28px; border-radius: var(--radius-pill); font-weight: 600; font-size: 1rem; transition: var(--transition); text-align: center; }
+        .btn-primary { background-color: var(--primary); color: #FFF; box-shadow: 0 4px 14px rgba(194, 24, 91, 0.3); }
+        .btn-primary:hover { background-color: var(--primary-hover); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(194, 24, 91, 0.4); }
+        .btn-outline { border: 2px solid var(--text-main); color: var(--text-main); }
+        .btn-outline:hover { background-color: var(--text-main); color: var(--bg-main); }
+        .btn-small { padding: 8px 20px; font-size: 0.9rem; }
+
+        /* Announcement Bar */
+        .announcement-bar { background-color: var(--text-main); color: #FFF; text-align: center; padding: 10px 40px; font-size: 0.9rem; position: relative; z-index: 1000; display: flex; justify-content: center; align-items: center; height: 40px; }
+        .announcement-text { position: absolute; opacity: 0; transition: opacity 0.5s ease; width: 100%; left: 0; padding: 0 40px; }
+        .announcement-text.active { opacity: 1; position: relative; }
+        .close-announcement { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: #FFF; font-size: 1.2rem; line-height: 1; }
+
+        /* Navigation */
+        header { position: sticky; top: 0; z-index: 999; transition: var(--transition); background: transparent; padding: 20px 0; }
+        header.scrolled { background-color: var(--surface-card); box-shadow: 0 2px 10px rgba(0,0,0,0.05); padding: 15px 0; border-bottom: 1px solid var(--border); }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
+        .logo-wrap { display: flex; flex-direction: column; }
+        .logo-title { font-family: var(--font-head); font-size: 1.5rem; font-weight: bold; color: var(--text-main); letter-spacing: 1px; }
+        .logo-sub { font-size: 0.65rem; font-weight: 700; color: var(--secondary); letter-spacing: 2px; text-transform: uppercase; }
+        .nav-links { display: flex; gap: 32px; align-items: center; }
+        .nav-links a { font-weight: 500; font-size: 0.95rem; color: var(--text-main); position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background-color: var(--primary); transition: width 0.3s ease; }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-right { display: flex; align-items: center; gap: 16px; }
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+        .hamburger span { width: 25px; height: 3px; background-color: var(--text-main); transition: var(--transition); }
+
+        /* Mobile Menu */
+        .mobile-menu-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background-color: var(--bg-main); z-index: 998; display: flex; flex-direction: column; justify-content: center; align-items: center; transform: translateX(100%); transition: transform 0.4s ease; }
+        .mobile-menu-overlay.open { transform: translateX(0); }
+        .mobile-menu-overlay a { font-family: var(--font-head); font-size: 2rem; color: var(--text-main); margin: 15px 0; }
+        
+        /* Badges */
+        .badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; background: rgba(212, 168, 83, 0.15); color: var(--secondary); border-radius: 4px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+        .badge-primary { background: rgba(194, 24, 91, 0.1); color: var(--primary); }
+        .badge-pill { padding: 8px 16px; border-radius: var(--radius-pill); background: var(--surface-card); box-shadow: 0 4px 12px rgba(0,0,0,0.08); border: 1px solid var(--border); font-size: 0.85rem; font-weight: 600; }
+
+        /* Hero Section */
+        .hero { min-height: 90vh; display: flex; align-items: center; padding: calc(var(--spacing-section) / 2) 0; position: relative; overflow: hidden; }
+        .hero-grid { display: grid; grid-template-columns: 60% 40%; gap: 40px; align-items: center; }
+        .hero-content h1 { font-size: clamp(3rem, 5vw, 4.5rem); line-height: 1.1; margin: 16px 0 24px; }
+        .hero-content p { font-size: 1.15rem; color: var(--text-muted); margin-bottom: 32px; max-width: 90%; }
+        .hero-ctas { display: flex; gap: 16px; margin-bottom: 40px; flex-wrap: wrap; }
+        .trust-strip { display: flex; align-items: center; gap: 16px; font-size: 0.9rem; color: var(--text-muted); flex-wrap: wrap; }
+        .stars { color: var(--secondary); letter-spacing: 2px; }
+        
+        /* CSS Art Illustration (Hero Right) */
+        .hero-art-container { position: relative; width: 100%; height: 500px; display: flex; justify-content: center; align-items: center; }
+        .css-art { position: relative; width: 350px; height: 350px; }
+        
+        /* Mirror */
+        .art-mirror { position: absolute; width: 220px; height: 280px; background: linear-gradient(135deg, #F5F5F5 0%, #E0E0E0 100%); border: 12px solid var(--secondary); border-radius: 110px 110px 110px 110px; top: 20px; left: 60px; box-shadow: -10px 15px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .art-mirror::after { content: ''; position: absolute; width: 150%; height: 50px; background: rgba(255,255,255,0.4); transform: rotate(45deg); top: 50px; left: -50px; }
+        
+        /* Palette */
+        .art-palette { position: absolute; width: 160px; height: 120px; background: var(--text-main); border-radius: 12px; bottom: 20px; right: 20px; box-shadow: -8px 12px 20px rgba(0,0,0,0.15); display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); gap: 8px; padding: 12px; transform: rotate(-10deg); }
+        .palette-color { background: #fff; border-radius: 50%; width: 100%; height: 100%; }
+        .pc-1 { background: #FBCFB0; } .pc-2 { background: #D4A853; } .pc-3 { background: #C2185B; }
+        .pc-4 { background: #8D6E63; } .pc-5 { background: #6B2737; } .pc-6 { background: #E8D8CD; }
+        
+        /* Brush */
+        .art-brush { position: absolute; width: 25px; height: 180px; bottom: 40px; left: 30px; transform: rotate(25deg); }
+        .brush-handle { width: 100%; height: 120px; background: var(--text-main); border-radius: 4px 4px 12px 12px; position: absolute; bottom: 0; box-shadow: -4px 6px 10px rgba(0,0,0,0.1); }
+        .brush-ferrule { width: 110%; height: 30px; background: var(--secondary); position: absolute; bottom: 120px; left: -5%; border-radius: 2px; }
+        .brush-bristles { width: 130%; height: 40px; background: linear-gradient(to top, #8D6E63, #3E1E2B); position: absolute; bottom: 150px; left: -15%; border-radius: 50% 50% 0 0; }
+        
+        /* Lipstick */
+        .art-lipstick { position: absolute; width: 28px; height: 100px; bottom: -10px; left: 160px; transform: rotate(15deg); }
+        .lip-base { width: 100%; height: 40px; background: var(--text-main); position: absolute; bottom: 0; border-radius: 4px; box-shadow: -5px 5px 10px rgba(0,0,0,0.1); }
+        .lip-tube { width: 80%; height: 30px; background: var(--secondary); position: absolute; bottom: 40px; left: 10%; }
+        .lip-color { width: 80%; height: 35px; background: var(--primary); position: absolute; bottom: 70px; left: 10%; border-radius: 10px 10px 0 0; clip-path: polygon(0 30%, 100% 0, 100% 100%, 0% 100%); }
+
+        .floating-badge { position: absolute; top: 15%; right: -5%; animation: float 4s ease-in-out infinite; z-index: 2; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+        /* Press Strip */
+        .press-strip { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 30px 0; background: var(--surface); display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; align-items: center; }
+        .press-logo { font-family: var(--font-head); font-weight: bold; font-size: 1.2rem; color: var(--text-muted); opacity: 0.6; letter-spacing: 1px; text-transform: uppercase; }
+
+        /* How it Works */
+        .section-padding { padding: var(--spacing-section) 0; }
+        .section-header { text-align: center; margin-bottom: 48px; max-width: 600px; margin-inline: auto; }
+        .section-header h2 { font-size: 2.5rem; margin-bottom: 16px; }
+        .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; text-align: center; }
+        .step-card { padding: 32px; background: var(--surface-card); border-radius: var(--radius-lg); box-shadow: 0 10px 30px rgba(0,0,0,0.03); border: 1px solid var(--border); position: relative; }
+        .step-number { width: 60px; height: 60px; background: var(--bg-alt); color: var(--primary); font-family: var(--font-head); font-size: 2rem; display: flex; align-items: center; justify-content: center; border-radius: 50%; margin: 0 auto 20px; font-weight: bold; }
+        .step-card h3 { margin-bottom: 12px; font-size: 1.3rem; font-family: var(--font-body); font-weight: 600; }
+        .step-card p { color: var(--text-muted); font-size: 0.95rem; }
+
+        /* Services Grid */
+        .filters { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 40px; }
+        .filter-btn { padding: 8px 20px; border-radius: var(--radius-pill); border: 1px solid var(--border); background: var(--surface-card); color: var(--text-muted); font-weight: 500; }
+        .filter-btn.active, .filter-btn:hover { background: var(--text-main); color: #FFF; border-color: var(--text-main); }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
+        .service-card { background: var(--surface-card); border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border); transition: var(--transition); position: relative; padding: 24px; display: flex; flex-direction: column; }
+        .service-card:hover { transform: translateY(-8px); box-shadow: 0 12px 30px rgba(0,0,0,0.06); }
+        .service-icon { width: 48px; height: 48px; background: var(--bg-alt); border-radius: 12px; margin-bottom: 16px; display: flex; align-items: center; justify-content: center; color: var(--primary); }
+        .service-icon svg { width: 24px; height: 24px; fill: currentColor; }
+        .service-title { font-size: 1.25rem; font-weight: 600; margin-bottom: 8px; font-family: var(--font-body); }
+        .service-desc { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px; flex-grow: 1; }
+        .service-footer { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 20px; border-top: 1px solid var(--border); }
+        .service-price { font-family: var(--font-head); font-size: 1.4rem; color: var(--primary); font-weight: bold; }
+        .card-ribbon { position: absolute; top: 16px; right: -24px; background: var(--secondary); color: #FFF; font-size: 0.7rem; font-weight: bold; padding: 4px 30px; transform: rotate(45deg); letter-spacing: 1px; }
+
+        /* Pricing Packages */
+        .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; align-items: center; }
+        .price-card { background: var(--surface-card); border-radius: var(--radius-lg); padding: 40px 32px; border: 1px solid var(--border); text-align: center; position: relative; }
+        .price-card.popular { border: 2px solid var(--primary); transform: scale(1.05); box-shadow: 0 20px 40px rgba(0,0,0,0.08); z-index: 2; }
+        .popular-badge { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--primary); color: #FFF; padding: 6px 16px; border-radius: var(--radius-pill); font-size: 0.8rem; font-weight: bold; }
+        .price-name { font-family: var(--font-head); font-size: 1.5rem; margin-bottom: 16px; }
+        .price-amount { font-size: 2.5rem; font-weight: bold; color: var(--text-main); margin-bottom: 24px; font-family: var(--font-head); }
+        .price-amount span { font-size: 1rem; color: var(--text-muted); font-weight: normal; font-family: var(--font-body); }
+        .price-features { text-align: left; margin-bottom: 32px; }
+        .price-features li { margin-bottom: 12px; font-size: 0.95rem; color: var(--text-muted); display: flex; align-items: flex-start; gap: 8px; }
+        .price-features li::before { content: '✓'; color: var(--success); font-weight: bold; }
+
+        /* Artists */
+        .artists-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+        .artist-card { background: var(--surface-card); border-radius: var(--radius-lg); padding: 32px 24px; text-align: center; border: 1px solid var(--border); }
+        .artist-avatar { width: 100px; height: 100px; background: linear-gradient(135deg, var(--bg-alt), var(--border)); border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; font-family: var(--font-head); font-size: 2.5rem; color: var(--text-main); }
+        .artist-name { font-size: 1.2rem; font-weight: bold; margin-bottom: 4px; }
+        .artist-role { color: var(--secondary); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; margin-bottom: 12px; }
+        .artist-trust { display: flex; flex-direction: column; gap: 6px; margin-top: 16px; align-items: center; }
+        .trust-badge-small { font-size: 0.75rem; background: rgba(46, 125, 50, 0.1); color: var(--success); padding: 4px 10px; border-radius: 4px; display: inline-flex; align-items: center; gap: 4px; }
+
+        /* Booking Form */
+        .booking-section { background: var(--surface); position: relative; }
+        .booking-container { background: var(--surface-card); border-radius: var(--radius-lg); padding: 48px; box-shadow: 0 20px 50px rgba(0,0,0,0.05); max-width: 800px; margin: 0 auto; border: 1px solid var(--border); }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+        .form-group.full-width { grid-column: 1 / -1; }
+        label { font-weight: 600; font-size: 0.9rem; color: var(--text-main); }
+        input, select, textarea { width: 100%; padding: 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-family: var(--font-body); font-size: 1rem; background: transparent; color: var(--text-main); transition: var(--transition); }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(194, 24, 91, 0.1); }
+        .radio-group { display: flex; gap: 16px; flex-wrap: wrap; }
+        .radio-label { display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: normal; font-size: 0.95rem; padding: 10px 16px; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+        .radio-label input { width: auto; margin: 0; }
+        .error-message { color: var(--error); font-size: 0.8rem; margin-top: 4px; display: none; }
+        .form-group.has-error input { border-color: var(--error); }
+        .form-group.has-error .error-message { display: block; }
+
+        /* Service Areas */
+        .tabs { display: flex; justify-content: center; gap: 16px; margin-bottom: 32px; border-bottom: 1px solid var(--border); padding-bottom: 16px; flex-wrap: wrap; }
+        .tab-btn { font-size: 1.1rem; font-weight: 600; color: var(--text-muted); padding: 8px 16px; border-radius: var(--radius-sm); }
+        .tab-btn.active { color: var(--primary); background: rgba(194, 24, 91, 0.1); }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.4s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .area-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+        .area-item { padding: 16px; background: var(--surface-card); border: 1px solid var(--border); border-radius: var(--radius-sm); display: flex; align-items: center; gap: 12px; }
+        .pin-icon { color: var(--primary); }
+
+        /* Reviews */
+        .reviews-stats { display: flex; align-items: center; gap: 40px; margin-bottom: 48px; flex-wrap: wrap; justify-content: center; }
+        .rating-huge { font-family: var(--font-head); font-size: 4rem; color: var(--text-main); line-height: 1; }
+        .bars-container { flex-grow: 1; max-width: 400px; display: flex; flex-direction: column; gap: 8px; }
+        .bar-row { display: flex; align-items: center; gap: 12px; font-size: 0.85rem; }
+        .bar-bg { flex-grow: 1; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
+        .bar-fill { height: 100%; background: var(--secondary); border-radius: 4px; }
+        .reviews-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+        .review-card { background: var(--surface-card); padding: 24px; border-radius: var(--radius-lg); border: 1px solid var(--border); }
+        .review-stars { color: var(--secondary); margin-bottom: 12px; letter-spacing: 2px; }
+        .review-text { font-style: italic; color: var(--text-main); margin-bottom: 16px; font-size: 0.95rem; }
+        .review-author { font-weight: bold; font-size: 0.9rem; display: flex; flex-direction: column; }
+        .review-meta { color: var(--text-muted); font-weight: normal; font-size: 0.8rem; }
+
+        /* FAQ */
+        .faq-container { max-width: 800px; margin: 0 auto; }
+        .faq-item { border-bottom: 1px solid var(--border); }
+        .faq-question { width: 100%; text-align: left; padding: 24px 0; font-size: 1.1rem; font-weight: 600; color: var(--text-main); display: flex; justify-content: space-between; align-items: center; }
+        .faq-icon { transition: transform 0.3s ease; }
+        .faq-item.active .faq-icon { transform: rotate(45deg); }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; color: var(--text-muted); }
+        .faq-answer-inner { padding-bottom: 24px; }
+
+        /* Referral */
+        .referral-banner { background: linear-gradient(135deg, var(--text-main), #3E1E2B); color: #FFF; border-radius: var(--radius-lg); padding: 48px; text-align: center; margin: var(--spacing-section) auto; max-width: 1000px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+        .referral-banner h2 { color: var(--secondary); margin-bottom: 16px; }
+
+        /* Footer */
+        footer { background: var(--text-main); color: #FFF; padding: 80px 0 32px; font-size: 0.9rem; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 48px; margin-bottom: 48px; }
+        .footer-logo { font-family: var(--font-head); font-size: 1.5rem; margin-bottom: 16px; display: block; }
+        .footer-title { font-weight: bold; margin-bottom: 20px; color: var(--secondary); font-size: 1rem; }
+        .footer-links { display: flex; flex-direction: column; gap: 12px; }
+        .footer-links a { color: rgba(255,255,255,0.7); }
+        .footer-links a:hover { color: #FFF; padding-left: 5px; }
+        .payment-methods { display: flex; gap: 12px; margin-top: 20px; }
+        .payment-pill { background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 4px; font-size: 0.8rem; font-weight: bold; }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; text-align: center; color: rgba(255,255,255,0.5); font-size: 0.8rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+        .social-icons { display: flex; gap: 16px; margin-top: 16px; }
+        .social-btn { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: #FFF; }
+        .social-btn:hover { background: var(--primary); transform: translateY(-3px); }
+
+        /* Fixed Elements */
+        .mobile-bottom-cta { position: fixed; bottom: 0; left: 0; width: 100%; background: var(--surface-card); padding: 16px 24px; box-shadow: 0 -4px 20px rgba(0,0,0,0.1); z-index: 990; display: none; border-top: 1px solid var(--border); }
+        .toast { position: fixed; bottom: 24px; right: 24px; background: var(--text-main); color: #FFF; padding: 16px 24px; border-radius: var(--radius-md); box-shadow: 0 10px 30px rgba(0,0,0,0.2); z-index: 1001; transform: translateY(150%); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); display: flex; align-items: center; gap: 16px; }
+        .toast.show { transform: translateY(0); }
+        .urgency-badge { position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%) translateY(20px); opacity: 0; background: #D32F2F; color: #FFF; padding: 8px 24px; border-radius: var(--radius-pill); font-weight: bold; font-size: 0.9rem; box-shadow: 0 4px 12px rgba(211, 47, 47, 0.3); transition: all 0.5s ease; white-space: nowrap; }
+        .urgency-badge.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+        /* Modal */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 10000; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; padding: 24px; }
+        .modal-overlay.active { opacity: 1; pointer-events: auto; }
+        .modal-content { background: var(--surface-card); width: 100%; max-width: 500px; border-radius: var(--radius-lg); padding: 40px; position: relative; transform: translateY(20px); transition: transform 0.3s ease; }
+        .modal-overlay.active .modal-content { transform: translateY(0); }
+        .modal-close { position: absolute; top: 20px; right: 20px; font-size: 1.5rem; color: var(--text-muted); cursor: pointer; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; }
+        .modal-body ul { margin-top: 16px; }
+        .modal-body li { padding: 8px 0; border-bottom: 1px solid var(--border); color: var(--text-muted); display: flex; align-items: center; gap: 8px; }
+        .modal-body li::before { content: '✨'; font-size: 0.8rem; }
+
+        /* Confetti */
+        .confetti { position: fixed; width: 10px; height: 10px; background-color: #f2d74e; opacity: 0; z-index: 9999; }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero-grid { grid-template-columns: 1fr; text-align: center; }
+            .hero-content h1 { margin-inline: auto; }
+            .hero-content p { margin-inline: auto; }
+            .hero-ctas { justify-content: center; }
+            .trust-strip { justify-content: center; }
+            .hero-art-container { display: none; } /* Hide CSS art on smaller screens for focus */
+            .pricing-grid { grid-template-columns: 1fr; max-width: 500px; margin-inline: auto; }
+            .price-card.popular { transform: none; }
+            .artists-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links, .nav-right .btn-primary { display: none; }
+            .hamburger { display: flex; }
+            .steps-grid { grid-template-columns: 1fr; }
+            .artists-grid { grid-template-columns: 1fr; }
+            .form-grid { grid-template-columns: 1fr; }
+            .reviews-stats { flex-direction: column; gap: 20px; text-align: center; }
+            .footer-grid { grid-template-columns: 1fr; text-align: center; }
+            .footer-links { align-items: center; }
+            .payment-methods, .social-icons { justify-content: center; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+            .mobile-bottom-cta { display: flex; justify-content: center; }
+            body { padding-bottom: 80px; } /* Space for mobile CTA */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Announcement Bar -->
+    <div class="announcement-bar" id="announcementBar">
+        <div class="announcement-text active">Free travel fee within Metro Manila for all bookings this month!</div>
+        <div class="announcement-text">NEW: Prenatal Glam Package — Book Your Session Today!</div>
+        <div class="announcement-text">Background-checked artists. Fully insured. Vaccinated and certified.</div>
+        <button class="close-announcement" aria-label="Close announcement" onclick="document.getElementById('announcementBar').style.display='none'">×</button>
+    </div>
+
+    <!-- Navigation -->
+    <header id="header">
+        <div class="container nav-container">
+            <a href="#" class="logo-wrap">
+                <span class="logo-title">GLOW AT HOME</span>
+                <span class="logo-sub">Beauty Home Service</span>
+            </a>
+            
+            <nav class="nav-links">
+                <a href="#services">Services</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#artists">Our Artists</a>
+                <a href="#reviews">Reviews</a>
+            </nav>
+
+            <div class="nav-right">
+                <a href="#book" class="btn btn-primary btn-small">Book Now</a>
+                <div class="hamburger" id="hamburger" aria-label="Menu">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Overlay Menu -->
+    <div class="mobile-menu-overlay" id="mobileMenu">
+        <a href="#services" class="mobile-link">Services</a>
+        <a href="#pricing" class="mobile-link">Pricing</a>
+        <a href="#artists" class="mobile-link">Our Artists</a>
+        <a href="#reviews" class="mobile-link">Reviews</a>
+        <a href="#book" class="mobile-link btn btn-primary" style="color:white; margin-top: 20px;">Book Now</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero container">
+        <div class="hero-grid">
+            <div class="hero-content fade-in">
+                <div class="badge badge-primary" style="margin-bottom: 20px; font-family: var(--font-body);">PROFESSIONAL HOME BEAUTY SERVICE</div>
+                <h1>We Come to You.<br>You Glow.</h1>
+                <p>Certified makeup artists and beauty therapists who bring the full salon experience directly to your home, venue, or event — anywhere in the Philippines.</p>
+                
+                <div class="hero-ctas" style="position: relative;">
+                    <a href="#book" class="btn btn-primary">Book a Service</a>
+                    <a href="#pricing" class="btn btn-outline">View Our Packages</a>
+                    <div class="urgency-badge" id="urgencyBadge">Only 3 slots left this Saturday!</div>
+                </div>
+
+                <div class="trust-strip">
+                    <span class="stars">★★★★★</span>
+                    <span>4.9/5 Rating</span>
+                    <span>•</span>
+                    <span>3,200+ Bookings Completed</span>
+                    <span>•</span>
+                    <span>Background-Checked Artists</span>
+                </div>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 12px; font-weight: 500;">Serving Metro Manila, Cebu, Davao, Pampanga, Cavite, Laguna, and Bulacan.</p>
+            </div>
+            
+            <div class="hero-art-container fade-in">
+                <div class="floating-badge badge-pill">CERTIFIED • INSURED • VACCINATED</div>
+                <div class="css-art">
+                    <div class="art-mirror"></div>
+                    <div class="art-brush">
+                        <div class="brush-bristles"></div>
+                        <div class="brush-ferrule"></div>
+                        <div class="brush-handle"></div>
+                    </div>
+                    <div class="art-palette">
+                        <div class="palette-color pc-1"></div>
+                        <div class="palette-color pc-2"></div>
+                        <div class="palette-color pc-3"></div>
+                        <div class="palette-color pc-4"></div>
+                        <div class="palette-color pc-5"></div>
+                        <div class="palette-color pc-6"></div>
+                    </div>
+                    <div class="art-lipstick">
+                        <div class="lip-color"></div>
+                        <div class="lip-tube"></div>
+                        <div class="lip-base"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Press Strip -->
+    <div class="press-strip fade-in">
+        <span style="font-size: 0.85rem; font-weight: bold; color: var(--text-muted); text-transform: uppercase;">As Seen In</span>
+        <span class="press-logo">Metro.Style</span>
+        <span class="press-logo">Cosmo Philippines</span>
+        <span class="press-logo">Preview Magazine</span>
+        <span class="press-logo">PEP.ph</span>
+    </div>
+
+    <!-- How it Works -->
+    <section class="section-padding container fade-in">
+        <div class="section-header">
+            <h2>Simple. Fast. Stress-Free.</h2>
+            <p style="color: var(--text-muted);">We bring all tools, products, and hygiene kits. Zero hassle on your end.</p>
+        </div>
+        
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <h3>Choose Your Service</h3>
+                <p>Browse our packages and select the one that fits your occasion and beauty goals.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <h3>Book Online</h3>
+                <p>Fill out the booking form, choose your date, time, and location. Pay your deposit securely.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <h3>We Come to You</h3>
+                <p>Your certified beauty artist arrives with all equipment and professional products. Just relax.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section-padding container fade-in" style="background: var(--surface); border-radius: var(--radius-lg); padding: 60px 24px;">
+        <div class="section-header">
+            <h2>Our Services</h2>
+            <p style="color: var(--text-muted);">Professional makeup artistry tailored for every milestone.</p>
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="wedding">Wedding</button>
+            <button class="filter-btn" data-filter="debut">Debut</button>
+            <button class="filter-btn" data-filter="events">Events</button>
+            <button class="filter-btn" data-filter="everyday">Everyday Glam</button>
+            <button class="filter-btn" data-filter="prenatal">Prenatal</button>
+            <button class="filter-btn" data-filter="corporate">Corporate</button>
+        </div>
+
+        <div class="services-grid" id="servicesGrid">
+            <!-- Dynamically populated via JS for brevity and filter logic -->
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="section-padding container fade-in">
+        <div class="section-header">
+            <h2>Transparent Pricing. No Hidden Fees.</h2>
+            <p style="color: var(--text-muted);">Choose the Package That's Right for You</p>
+        </div>
+
+        <div class="pricing-grid">
+            <div class="price-card">
+                <h3 class="price-name">Basic Glow</h3>
+                <div class="price-amount">₱1,200</div>
+                <p style="color: var(--text-muted); margin-bottom: 24px; font-size: 0.9rem;">Best for everyday / corporate looks</p>
+                <ul class="price-features">
+                    <li>1 makeup artist, 1.5 hours</li>
+                    <li>Foundation, eyes, and lips</li>
+                    <li>Travel within 15 km</li>
+                    <li>Deposit: ₱300 via GCash or Maya</li>
+                </ul>
+                <button class="btn btn-outline" style="width: 100%;" onclick="document.getElementById('serviceType').value='Everyday Glam'; document.getElementById('book').scrollIntoView();">Book Basic</button>
+            </div>
+
+            <div class="price-card popular">
+                <div class="popular-badge">MOST POPULAR</div>
+                <h3 class="price-name">Signature Glow</h3>
+                <div class="price-amount">₱2,500</div>
+                <p style="color: var(--text-muted); margin-bottom: 24px; font-size: 0.9rem;">Best for events, debuts, prenatal</p>
+                <ul class="price-features">
+                    <li>1 senior makeup artist, 2.5 hours</li>
+                    <li>Full face + lashes + contouring</li>
+                    <li>Travel within 25 km</li>
+                    <li>Touch-up kit included</li>
+                    <li>Deposit: ₱500 via GCash or Maya</li>
+                </ul>
+                <button class="btn btn-primary" style="width: 100%;" onclick="document.getElementById('serviceType').value='Event'; document.getElementById('book').scrollIntoView();">Book Signature</button>
+            </div>
+
+            <div class="price-card">
+                <h3 class="price-name">Bridal Luxe</h3>
+                <div class="price-amount">₱5,500<span>+</span></div>
+                <p style="color: var(--text-muted); margin-bottom: 24px; font-size: 0.9rem;">Best for weddings and prenatal shoots</p>
+                <ul class="price-features">
+                    <li>1 lead artist + 1 assistant</li>
+                    <li>Trial session included</li>
+                    <li>Airbrush option available</li>
+                    <li>Travel within 40 km</li>
+                    <li>Unlimited touch-up coordination</li>
+                    <li>Deposit: ₱1,000 via GCash/Maya</li>
+                </ul>
+                <button class="btn btn-outline" style="width: 100%;" onclick="document.getElementById('serviceType').value='Bridal'; document.getElementById('book').scrollIntoView();">Book Bridal</button>
+            </div>
+        </div>
+        
+        <div class="text-center" style="margin-top: 40px;">
+            <p style="color: var(--text-muted); margin-bottom: 16px;">Have questions about pricing? Chat with us now.</p>
+            <div style="display: flex; justify-content: center; gap: 16px;">
+                <a href="#" class="badge badge-pill" style="color: #0084FF;">Messenger</a>
+                <a href="#" class="badge badge-pill" style="color: #7360F2;">Viber</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Artists Section -->
+    <section id="artists" class="section-padding container fade-in" style="background: var(--surface); border-radius: var(--radius-lg); padding: 60px 24px;">
+        <div class="section-header">
+            <h2>Trusted. Skilled. Professional.</h2>
+            <p style="color: var(--text-muted);">Meet Our Certified Beauty Artists</p>
+        </div>
+
+        <div class="artists-grid">
+            <div class="artist-card">
+                <div class="artist-avatar">KR</div>
+                <h3 class="artist-name">Kim R.</h3>
+                <div class="artist-role">Lead Artist</div>
+                <div class="stars" style="font-size: 0.8rem; margin-bottom: 12px;">★★★★★ (412)</div>
+                <p style="font-size: 0.85rem; color: var(--text-muted);">8 years experience. Specializes in soft bridal looks and airbrush technique.</p>
+                <div class="artist-trust">
+                    <span class="trust-badge-small">✓ Background Checked</span>
+                    <span class="trust-badge-small">✓ Fully Vaccinated</span>
+                </div>
+            </div>
+            <div class="artist-card">
+                <div class="artist-avatar">JM</div>
+                <h3 class="artist-name">Joyce M.</h3>
+                <div class="artist-role">Senior Artist</div>
+                <div class="stars" style="font-size: 0.8rem; margin-bottom: 12px;">★★★★★ (328)</div>
+                <p style="font-size: 0.85rem; color: var(--text-muted);">6 years experience. Expert in debut glamour and dramatic event makeup.</p>
+                <div class="artist-trust">
+                    <span class="trust-badge-small">✓ Background Checked</span>
+                    <span class="trust-badge-small">✓ Fully Vaccinated</span>
+                </div>
+            </div>
+            <div class="artist-card">
+                <div class="artist-avatar">AD</div>
+                <h3 class="artist-name">Ana D.</h3>
+                <div class="artist-role">Beauty Therapist</div>
+                <div class="stars" style="font-size: 0.8rem; margin-bottom: 12px;">★★★★★ (289)</div>
+                <p style="font-size: 0.85rem; color: var(--text-muted);">Specializes in prenatal-safe products, skin prep, and everyday natural glow.</p>
+                <div class="artist-trust">
+                    <span class="trust-badge-small">✓ Background Checked</span>
+                    <span class="trust-badge-small">✓ Fully Vaccinated</span>
+                </div>
+            </div>
+            <div class="artist-card">
+                <div class="artist-avatar">MC</div>
+                <h3 class="artist-name">Mia C.</h3>
+                <div class="artist-role">Corporate Stylist</div>
+                <div class="stars" style="font-size: 0.8rem; margin-bottom: 12px;">★★★★★ (195)</div>
+                <p style="font-size: 0.85rem; color: var(--text-muted);">Fast, polished, and professional looks. Perfect for executives and shoots.</p>
+                <div class="artist-trust">
+                    <span class="trust-badge-small">✓ Background Checked</span>
+                    <span class="trust-badge-small">✓ Fully Vaccinated</span>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 48px; text-align: center; border-top: 1px solid var(--border); padding-top: 32px;">
+            <p style="font-weight: bold; margin-bottom: 16px;">All our artists are:</p>
+            <div style="display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; color: var(--text-muted); font-size: 0.9rem;">
+                <span>✓ NBI Clearance Verified</span>
+                <span>✓ Fully Vaccinated & Boosted</span>
+                <span>✓ TESDA-Certified or Equivalent</span>
+                <span>✓ Trained in Hygiene Protocols</span>
+                <span>✓ Covered by Professional Insurance</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Form Section -->
+    <section id="book" class="section-padding container fade-in">
+        <div class="section-header">
+            <h2>Book in Under 2 Minutes</h2>
+            <p style="color: var(--text-muted);">Secure your glam session today. No sign-up required.</p>
+        </div>
+
+        <div class="booking-container">
+            <div id="bookingSuccess" class="hidden" style="text-align: center; padding: 40px 0;">
+                <div style="width: 80px; height: 80px; background: rgba(46, 125, 50, 0.1); color: var(--success); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; margin: 0 auto 24px;">✓</div>
+                <h3 style="font-family: var(--font-head); font-size: 2rem; margin-bottom: 16px;">Booking Received!</h3>
+                <p style="color: var(--text-muted); font-size: 1.1rem; max-width: 500px; margin: 0 auto;">Thank you, <span id="successName"></span>! Your booking request has been received. Our team will contact you within 1 hour via SMS or Messenger to confirm your appointment and deposit.</p>
+            </div>
+
+            <form id="bookingForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="fullName">Full Name *</label>
+                        <input type="text" id="fullName" placeholder="Maria Santos" required>
+                        <span class="error-message">Please fill out this field</span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="mobile">Mobile Number *</label>
+                        <input type="tel" id="mobile" placeholder="09XX-XXX-XXXX" required>
+                        <span class="error-message">Please enter a valid Philippine mobile number (e.g., 09171234567)</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" placeholder="maria@example.com" required>
+                        <span class="error-message">Please enter a valid email address</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="serviceType">Service Type *</label>
+                        <select id="serviceType" required>
+                            <option value="" disabled selected>Select a service</option>
+                            <option value="Bridal">Bridal Makeup (₱3,500)</option>
+                            <option value="Debut">Debut Makeup (₱2,800)</option>
+                            <option value="Event">Event Glam (₱1,800)</option>
+                            <option value="Everyday Glam">Everyday Natural Glam (₱1,200)</option>
+                            <option value="Prenatal">Prenatal / Maternity Glam (₱2,200)</option>
+                            <option value="Corporate">Corporate Makeup (₱1,500)</option>
+                            <option value="Team Package">Full Team Package (₱8,500)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bookDate">Preferred Date *</label>
+                        <input type="date" id="bookDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bookTime">Preferred Time *</label>
+                        <select id="bookTime" required>
+                            <option value="" disabled selected>Select time</option>
+                            <option value="05:00 AM">5:00 AM</option>
+                            <option value="06:00 AM">6:00 AM</option>
+                            <option value="07:00 AM">7:00 AM</option>
+                            <option value="08:00 AM">8:00 AM</option>
+                            <option value="09:00 AM">9:00 AM</option>
+                            <option value="10:00 AM">10:00 AM</option>
+                            <option value="11:00 AM">11:00 AM</option>
+                            <option value="12:00 PM">12:00 PM</option>
+                            <option value="01:00 PM">1:00 PM</option>
+                            <option value="02:00 PM">2:00 PM</option>
+                            <option value="03:00 PM">3:00 PM</option>
+                            <option value="04:00 PM">4:00 PM</option>
+                            <option value="05:00 PM">5:00 PM</option>
+                            <option value="06:00 PM">6:00 PM</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="city">City / Municipality *</label>
+                        <select id="city" required>
+                            <option value="" disabled selected>Select city</option>
+                            <optgroup label="Metro Manila">
+                                <option value="Quezon City">Quezon City</option>
+                                <option value="Makati">Makati</option>
+                                <option value="Pasig">Pasig</option>
+                                <option value="Taguig">Taguig</option>
+                                <option value="Manila">Manila</option>
+                                <option value="Pasay">Pasay</option>
+                                <option value="Parañaque">Parañaque</option>
+                                <option value="Las Piñas">Las Piñas</option>
+                                <option value="Muntinlupa">Muntinlupa</option>
+                                <option value="Mandaluyong">Mandaluyong</option>
+                                <option value="San Juan">San Juan</option>
+                                <option value="Marikina">Marikina</option>
+                                <option value="Caloocan">Caloocan</option>
+                            </optgroup>
+                            <optgroup label="Provincial">
+                                <option value="Cebu City">Cebu City</option>
+                                <option value="Davao City">Davao City</option>
+                                <option value="Pampanga">Pampanga</option>
+                                <option value="Cavite">Cavite</option>
+                                <option value="Laguna">Laguna</option>
+                                <option value="Bulacan">Bulacan</option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pax">Number of Persons *</label>
+                        <select id="pax" required>
+                            <option value="1">1 Person</option>
+                            <option value="2">2 Persons</option>
+                            <option value="3">3 Persons</option>
+                            <option value="4">4 Persons</option>
+                            <option value="5+">5+ Persons (Team Package)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="address">Full Address / Venue *</label>
+                        <textarea id="address" rows="2" placeholder="House number, street, barangay, landmark" required></textarea>
+                        <span class="error-message">Please enter your complete address</span>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="notes">Special Requests (Optional)</label>
+                        <textarea id="notes" rows="2" placeholder="Skin type, allergies, preferred look, or other notes"></textarea>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Deposit Payment Method *</label>
+                        <div class="radio-group">
+                            <label class="radio-label"><input type="radio" name="payment" value="GCash" required> GCash</label>
+                            <label class="radio-label"><input type="radio" name="payment" value="Maya"> Maya</label>
+                            <label class="radio-label"><input type="radio" name="payment" value="Bank Transfer"> Bank Transfer</label>
+                            <label class="radio-label"><input type="radio" name="payment" value="Cash"> Cash upon Arrival</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width" style="margin-top: 16px;">
+                        <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.1rem; padding: 18px;">Submit Booking Request</button>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 24px; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                    <span style="color: var(--text-muted); font-size: 0.9rem;">🔒 Your information is secure. No payment taken right now.</span>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Service Areas -->
+    <section class="section-padding container fade-in">
+        <div class="section-header">
+            <h2>We Travel to You, Anywhere</h2>
+            <p style="color: var(--text-muted);">Select a region to see our coverage areas.</p>
+        </div>
+
+        <div class="tabs" id="areaTabs">
+            <button class="tab-btn active" data-target="metro-manila">Metro Manila</button>
+            <button class="tab-btn" data-target="luzon">Luzon</button>
+            <button class="tab-btn" data-target="visayas">Visayas</button>
+            <button class="tab-btn" data-target="mindanao">Mindanao</button>
+        </div>
+
+        <div id="metro-manila" class="tab-content active">
+            <div class="area-grid">
+                <div class="area-item"><span class="pin-icon">📍</span> Quezon City</div>
+                <div class="area-item"><span class="pin-icon">📍</span> Makati</div>
+                <div class="area-item"><span class="pin-icon">📍</span> Pasig</div>
+                <div class="area-item"><span class="pin-icon">📍</span> Taguig</div>
+                <div class="area-item"><span class="pin-icon">📍</span> Manila</div>
+                <div class="area-item"><span class="pin-icon">📍</span> Pasay</div>
+                <div class="area-item"><span class="pin-icon">📍</span> Parañaque</div>
+                <div class="area-item"><span class="pin-icon">📍</span> Las Piñas</div>
+                <div class="area-item"><span class="pin-icon">📍</span> Muntinlupa</div>
+                <div class="area-item"><span class="pin-icon">📍</span> Mandaluyong</div>
+                <div class="area-item"><span class="pin-icon">📍</span> San Juan</div>
+                <div class="area-item"><span class="pin-icon">📍</span> Marikina</div>
+            </div>
+            <div class="text-center" style="margin-top: 24px; color: var(--success); font-weight: bold;">✓ Free travel fee for all Metro Manila locations</div>
+        </div>
+
+        <div id="luzon" class="tab-content">
+            <div class="area-grid">
+                <div class="area-item"><span class="pin-icon">📍</span> Pampanga <span class="badge" style="margin-left: auto;">Available</span></div>
+                <div class="area-item"><span class="pin-icon">📍</span> Cavite <span class="badge" style="margin-left: auto;">Available</span></div>
+                <div class="area-item"><span class="pin-icon">📍</span> Laguna <span class="badge" style="margin-left: auto;">Available</span></div>
+                <div class="area-item"><span class="pin-icon">📍</span> Bulacan <span class="badge" style="margin-left: auto;">Available</span></div>
+                <div class="area-item"><span class="pin-icon">📍</span> Batangas <span class="badge" style="margin-left: auto; background: var(--border); color: var(--text-muted)">By arrangement</span></div>
+            </div>
+        </div>
+        
+        <div id="visayas" class="tab-content">
+            <div class="area-grid">
+                <div class="area-item"><span class="pin-icon">📍</span> Cebu City <span class="badge" style="margin-left: auto;">Available</span></div>
+                <div class="area-item"><span class="pin-icon">📍</span> Mandaue <span class="badge" style="margin-left: auto;">Available</span></div>
+                <div class="area-item"><span class="pin-icon">📍</span> Lapu-Lapu <span class="badge" style="margin-left: auto;">Available</span></div>
+                <div class="area-item"><span class="pin-icon">📍</span> Iloilo <span class="badge" style="margin-left: auto; background: var(--border); color: var(--text-muted)">By arrangement</span></div>
+            </div>
+        </div>
+
+        <div id="mindanao" class="tab-content">
+            <div class="area-grid">
+                <div class="area-item"><span class="pin-icon">📍</span> Davao City <span class="badge" style="margin-left: auto;">Available</span></div>
+                <div class="area-item"><span class="pin-icon">📍</span> Cagayan de Oro <span class="badge" style="margin-left: auto; background: var(--border); color: var(--text-muted)">By arrangement</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews" class="section-padding container fade-in" style="background: var(--surface); border-radius: var(--radius-lg); padding: 60px 24px;">
+        <div class="section-header">
+            <h2>3,200+ Happy Clients Across the Philippines</h2>
+            <div style="display: flex; justify-content: center; gap: 16px; margin-top: 16px; flex-wrap: wrap;">
+                <span class="badge badge-pill">✓ NBI-Verified Artists</span>
+                <span class="badge badge-pill">✓ 100% Satisfaction Guaranteed</span>
+                <span class="badge badge-pill">✓ Fully Insured Service</span>
+            </div>
+        </div>
+
+        <div class="reviews-stats">
+            <div style="text-align: center;">
+                <div class="rating-huge">4.9</div>
+                <div class="stars" style="font-size: 1.5rem; margin: 8px 0;">★★★★★</div>
+                <div style="color: var(--text-muted); font-size: 0.9rem;">Based on 3,248 reviews</div>
+            </div>
+            <div class="bars-container">
+                <div class="bar-row"><span>5★</span><div class="bar-bg"><div class="bar-fill" style="width: 91%;"></div></div><span>91%</span></div>
+                <div class="bar-row"><span>4★</span><div class="bar-bg"><div class="bar-fill" style="width: 7%;"></div></div><span>7%</span></div>
+                <div class="bar-row"><span>3★</span><div class="bar-bg"><div class="bar-fill" style="width: 2%;"></div></div><span>2%</span></div>
+                <div class="bar-row"><span>2★</span><div class="bar-bg"><div class="bar-fill" style="width: 0%;"></div></div><span>0%</span></div>
+                <div class="bar-row"><span>1★</span><div class="bar-bg"><div class="bar-fill" style="width: 0%;"></div></div><span>0%</span></div>
+            </div>
+        </div>
+
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"Kim arrived on time and the result was absolutely stunning. Perfect for my wedding day! The tools were very clean."</p>
+                <div class="review-author">Maria D. <span class="review-meta">Bridal, Quezon City</span></div>
+            </div>
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"So convenient! No need to travel to a salon. Easy booking and paid via GCash in seconds. Highly recommended."</p>
+                <div class="review-author">Trisha R. <span class="review-meta">Event Glam, Makati</span></div>
+            </div>
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"Booked for my daughter's debut. The team was so professional and kind. They wore masks and sanitized everything."</p>
+                <div class="review-author">Mrs. Santos <span class="review-meta">Debut, Pasig</span></div>
+            </div>
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"The prenatal package was amazing. All products were safe for pregnancy. I felt beautiful without leaving the house!"</p>
+                <div class="review-author">Joyce M. <span class="review-meta">Prenatal Glam, Taguig</span></div>
+            </div>
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"Team package for 7 bridesmaids — all done on time! Even with a tight schedule, they delivered quality work."</p>
+                <div class="review-author">Ana P. <span class="review-meta">Team Package, BGC</span></div>
+            </div>
+        </div>
+        
+        <div class="text-center" style="margin-top: 40px;">
+            <button class="btn btn-outline">Load More Reviews</button>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section-padding container fade-in">
+        <div class="section-header">
+            <h2>Got Questions? We Have Answers.</h2>
+        </div>
+
+        <div class="faq-container" id="faqContainer">
+            <div class="faq-item">
+                <button class="faq-question">How much is the booking deposit? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><div class="faq-answer-inner">Deposits range from ₱300 to ₱1,000 depending on your package. You can pay via GCash, Maya, or bank transfer. The remaining balance is settled on the day of service.</div></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">What products do your artists use? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><div class="faq-answer-inner">We use premium, derma-tested makeup brands including MAC, NARS, and Charlotte Tilbury. False lashes and individual hygiene kits are provided at no extra cost. All products are suitable for fair, light, medium, tan, brown, deep brown, and morena skin tones.</div></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Is it safe to have a service done at home? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><div class="faq-answer-inner">Absolutely. All our artists are NBI-cleared, fully vaccinated, and trained in strict hygiene protocols. We use single-use tools and sanitized brushes for every client.</div></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Can I book on the same day? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><div class="faq-answer-inner">Yes! We accept same-day bookings subject to artist availability. For weddings, bachelorette parties, and large events, we recommend booking 2 to 4 weeks in advance.</div></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">What is your cancellation policy? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><div class="faq-answer-inner">You may cancel for free up to 24 hours before your scheduled appointment. Deposits are refunded within 3 to 5 business days via GCash or Maya.</div></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Is there a travel fee? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><div class="faq-answer-inner">Travel is free within Metro Manila. For provincial bookings, an additional fee of ₱200 to ₱500 applies depending on the distance.</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Referral Banner -->
+    <section class="container fade-in" style="padding: 0 24px;">
+        <div class="referral-banner">
+            <h2>Refer a Friend. Both of You Save.</h2>
+            <p style="font-size: 1.1rem; margin-bottom: 24px;">Refer a friend and earn ₱200 GCash credit. Your friend gets ₱150 off their first booking.</p>
+            <div style="display: flex; justify-content: center; gap: 32px; margin-bottom: 32px; flex-wrap: wrap;">
+                <div><span style="color: var(--secondary); font-weight: bold;">5th Booking:</span> Complimentary touch-up kit</div>
+                <div><span style="color: var(--secondary); font-weight: bold;">10th Booking:</span> Free package upgrade</div>
+            </div>
+            <button class="btn btn-primary" style="background: #FFF; color: var(--text-main);">Join the Glow Club</button>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section-padding container fade-in" style="text-align: center;">
+        <div class="section-header">
+            <h2>We Are Here for You</h2>
+            <p style="color: var(--text-muted);"><span class="badge badge-pill">We respond within 1 hour · Monday to Sunday, 7 AM – 10 PM</span></p>
+        </div>
+        
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; align-items: center; max-width: 900px; margin: 0 auto;">
+            <div>
+                <h3 style="font-family: var(--font-body); font-weight: bold; margin-bottom: 16px;">Book via our form</h3>
+                <a href="#book" class="btn btn-outline btn-small">Go to Booking Form</a>
+            </div>
+            <div style="border-left: 1px solid var(--border); border-right: 1px solid var(--border); padding: 0 20px;">
+                <h3 style="font-family: var(--font-body); font-weight: bold; margin-bottom: 16px;">Chat with us now</h3>
+                <div style="display: flex; flex-direction: column; gap: 10px; align-items: center;">
+                    <button class="btn btn-small" style="background: #0084FF; color: white; width: 100%; max-width: 200px;">Messenger</button>
+                    <button class="btn btn-small" style="background: #7360F2; color: white; width: 100%; max-width: 200px;">Viber</button>
+                    <button class="btn btn-small" style="background: #25D366; color: white; width: 100%; max-width: 200px;">WhatsApp</button>
+                </div>
+            </div>
+            <div>
+                <h3 style="font-family: var(--font-body); font-weight: bold; margin-bottom: 16px;">Call or text us</h3>
+                <div style="font-size: 1.5rem; font-weight: bold; color: var(--primary); font-family: var(--font-head);">0917-GLOW-PH</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <span class="footer-logo">GLOW AT HOME</span>
+                    <p style="color: rgba(255,255,255,0.7); margin-bottom: 20px;">Professional Beauty. Delivered to Your Door. Certified makeup artists bringing the salon experience to your home.</p>
+                    <div style="font-size: 0.85rem; color: rgba(255,255,255,0.6);">
+                        <p>Glow at Home Beauty Services</p>
+                        <p>Quezon City, Metro Manila, Philippines</p>
+                        <p>hello@glowathome.ph · 0917-GLOW-PH</p>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="footer-title">Our Services</div>
+                    <div class="footer-links">
+                        <a href="#">Bridal</a>
+                        <a href="#">Debut</a>
+                        <a href="#">Events</a>
+                        <a href="#">Everyday Glam</a>
+                        <a href="#">Prenatal</a>
+                        <a href="#">Corporate</a>
+                        <a href="#">Team Package</a>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="footer-title">Help</div>
+                    <div class="footer-links">
+                        <a href="#">How to Book</a>
+                        <a href="#">FAQ</a>
+                        <a href="#">Pricing</a>
+                        <a href="#">Service Areas</a>
+                        <a href="#">Cancellation Policy</a>
+                        <a href="#">Contact Us</a>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="footer-title">Payment Accepted</div>
+                    <div class="payment-methods" style="flex-wrap: wrap;">
+                        <span class="payment-pill">GCash</span>
+                        <span class="payment-pill">Maya</span>
+                        <span class="payment-pill">BDO</span>
+                        <span class="payment-pill">BPI</span>
+                        <span class="payment-pill">Cash</span>
+                    </div>
+                    <div class="footer-title" style="margin-top: 32px;">Follow Us</div>
+                    <div class="social-icons">
+                        <a href="#" class="social-btn" aria-label="Facebook">fb</a>
+                        <a href="#" class="social-btn" aria-label="Instagram">ig</a>
+                        <a href="#" class="social-btn" aria-label="TikTok">tk</a>
+                        <a href="#" class="social-btn" aria-label="YouTube">yt</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div>© 2026 Glow at Home Beauty Services | Proudly serving the Philippines</div>
+                <div style="display: flex; gap: 16px;">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Accessibility</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Sticky Bottom CTA -->
+    <div class="mobile-bottom-cta">
+        <a href="#book" class="btn btn-primary" style="width: 100%; box-shadow: none;">Book Now — GCash Accepted</a>
+    </div>
+
+    <!-- Idle Toast -->
+    <div class="toast" id="idleToast">
+        <div style="width: 40px; height: 40px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center;">🎁</div>
+        <div style="flex-grow: 1;">
+            <div style="font-weight: bold; font-size: 0.95rem;">Still deciding?</div>
+            <div style="font-size: 0.85rem; opacity: 0.9;">Free travel fee this month — book now!</div>
+        </div>
+        <button style="color: #FFF; font-size: 1.2rem;" onclick="document.getElementById('idleToast').classList.remove('show')">×</button>
+    </div>
+
+    <!-- Service Detail Modal -->
+    <div class="modal-overlay" id="serviceModal">
+        <div class="modal-content">
+            <div class="modal-close" onclick="closeModal()">×</div>
+            <div class="service-icon" style="margin: 0 auto 20px;">✨</div>
+            <h3 id="modalTitle" style="text-align: center; font-size: 1.5rem; margin-bottom: 8px;">Service Title</h3>
+            <div id="modalPrice" style="text-align: center; color: var(--primary); font-weight: bold; font-family: var(--font-head); font-size: 1.2rem; margin-bottom: 24px;">₱0</div>
+            <div class="modal-body">
+                <p id="modalDesc" style="color: var(--text-muted); text-align: center; margin-bottom: 16px; font-size: 0.95rem;"></p>
+                <strong>Inclusions:</strong>
+                <ul id="modalList"></ul>
+            </div>
+            <div style="margin-top: 32px;">
+                <button class="btn btn-primary" style="width: 100%;" onclick="bookFromModal()">Book This Service</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Data for Services
+        const servicesData = [
+            { id: 1, title: 'Bridal Makeup', price: '₱3,500', category: 'wedding', duration: '2.5 hrs', desc: 'Full glam for your most special day.', inclusions: ['Lead Makeup Artist', 'Airbrush or Traditional foundation', 'Premium faux lashes', 'Skin preparation', 'Body makeup (arms & chest)'], badge: 'POPULAR' },
+            { id: 2, title: 'Debut Makeup', price: '₱2,800', category: 'debut', duration: '2 hrs', desc: 'Princess-worthy look for your 18th birthday.', inclusions: ['Senior Makeup Artist', 'HD Foundation', 'Premium faux lashes', 'Hair styling integration', 'Touch-up kit'], badge: '' },
+            { id: 3, title: 'Event Glam', price: '₱1,800', category: 'events', duration: '1.5 hrs', desc: 'Polished looks for reunions, award nights, and formal events.', inclusions: ['Professional Artist', 'Long-lasting makeup application', 'Faux lashes', 'Basic skin prep'], badge: '' },
+            { id: 4, title: 'Everyday Natural Glam', price: '₱1,200', category: 'everyday', duration: '1 hr', desc: 'Fresh, dewy look perfect for work or casual outings.', inclusions: ['Professional Artist', 'Lightweight foundation/BB cream', 'Soft eye makeup', 'Lip & cheek tint application'], badge: '' },
+            { id: 5, title: 'Prenatal / Maternity Glam', price: '₱2,200', category: 'prenatal', duration: '1.5 hrs', desc: 'Safe, radiant look for expecting mothers.', inclusions: ['Hypoallergenic & pregnancy-safe products', 'Gentle skin preparation', 'Soft glam application', 'Faux lashes (optional)'], badge: 'NEW' },
+            { id: 6, title: 'Corporate Makeup', price: '₱1,500', category: 'corporate', duration: '1 hr', desc: 'Professional, polished look for meetings and presentations.', inclusions: ['Professional Artist', 'Matte/HD finish foundation', 'Neutral professional tones', 'Setting spray for all-day wear'], badge: '' },
+            { id: 7, title: 'Bachelorette / Despedida Glam', price: '₱2,000', category: 'events', duration: '1.5 hrs', desc: 'Last-fling glam for the bride-to-be.', inclusions: ['Fun & bold makeup options', 'Long-wear application for partying', 'Premium lashes', 'Glow setting spray'], badge: '' },
+            { id: 8, title: 'Graduation Makeup', price: '₱1,400', category: 'events', duration: '1.5 hrs', desc: 'Look stunning on your milestone moment.', inclusions: ['Flash-friendly HD makeup', 'Sweat-resistant application', 'Natural faux lashes'], badge: '' },
+            { id: 9, title: 'Full Team Package (5 pax+)', price: '₱8,500', category: 'wedding events', duration: '3-4 hrs', desc: 'For entourages, bridesmaids, and group events.', inclusions: ['2-3 Professional Artists', 'Makeup for up to 5 people', 'Faux lashes for all', 'Discounted rate for additional heads'], badge: 'BEST VALUE' },
+        ];
+
+        let selectedServiceFromModal = '';
+
+        // Initialize Services Grid
+        const servicesGrid = document.getElementById('servicesGrid');
+        
+        function renderServices(filter = 'all') {
+            servicesGrid.innerHTML = '';
+            servicesData.forEach(service => {
+                if (filter === 'all' || service.category.includes(filter)) {
+                    const card = document.createElement('div');
+                    card.className = 'service-card';
+                    card.innerHTML = `
+                        ${service.badge ? `<div class="card-ribbon">${service.badge}</div>` : ''}
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                            <div class="service-icon">✨</div>
+                            <span class="badge">${service.duration}</span>
+                        </div>
+                        <h3 class="service-title">${service.title}</h3>
+                        <p class="service-desc">${service.desc}</p>
+                        <div class="service-footer">
+                            <div class="service-price">${service.price}</div>
+                            <button class="btn btn-outline btn-small" onclick="openModal(${service.id})">View Details</button>
+                        </div>
+                    `;
+                    servicesGrid.appendChild(card);
+                }
+            });
+        }
+        renderServices();
+
+        // Filtering Logic
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                renderServices(e.target.dataset.filter);
+            });
+        });
+
+        // Modal Logic
+        const modal = document.getElementById('serviceModal');
+        function openModal(id) {
+            const service = servicesData.find(s => s.id === id);
+            document.getElementById('modalTitle').textContent = service.title;
+            document.getElementById('modalPrice').textContent = service.price;
+            document.getElementById('modalDesc').textContent = service.desc;
+            
+            const list = document.getElementById('modalList');
+            list.innerHTML = '';
+            service.inclusions.forEach(inc => {
+                const li = document.createElement('li');
+                li.textContent = inc;
+                list.appendChild(li);
+            });
+            
+            selectedServiceFromModal = service.title;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function bookFromModal() {
+            closeModal();
+            const select = document.getElementById('serviceType');
+            // Find the closest matching option
+            for (let i = 0; i < select.options.length; i++) {
+                if (select.options[i].text.includes(selectedServiceFromModal)) {
+                    select.selectedIndex = i;
+                    break;
+                }
+            }
+            document.getElementById('book').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        // Announcement Bar Rotation
+        const announcements = document.querySelectorAll('.announcement-text');
+        let currentAnnounce = 0;
+        setInterval(() => {
+            announcements[currentAnnounce].classList.remove('active');
+            currentAnnounce = (currentAnnounce + 1) % announcements.length;
+            announcements[currentAnnounce].classList.add('active');
+        }, 3000);
+
+        // Sticky Header & Mobile Menu
+        const header = document.getElementById('header');
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+        });
+
+        hamburger.addEventListener('click', () => {
+            mobileMenu.classList.toggle('open');
+            document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // Urgency Badge (show after 5s)
+        setTimeout(() => {
+            document.getElementById('urgencyBadge').classList.add('show');
+        }, 5000);
+
+        // Idle Toast (show after 8s idle)
+        let idleTime = 0;
+        const toast = document.getElementById('idleToast');
+        let toastShown = false;
+        
+        function resetIdle() { idleTime = 0; }
+        window.addEventListener('mousemove', resetIdle);
+        window.addEventListener('keypress', resetIdle);
+        window.addEventListener('scroll', resetIdle);
+        window.addEventListener('touchstart', resetIdle);
+        
+        setInterval(() => {
+            idleTime++;
+            if (idleTime >= 8 && !toastShown) {
+                toast.classList.add('show');
+                toastShown = true;
+            }
+        }, 1000);
+
+        // Service Areas Tabs
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+        
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                
+                btn.classList.add('active');
+                document.getElementById(btn.dataset.target).classList.add('active');
+            });
+        });
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const item = btn.parentElement;
+                const answer = btn.nextElementSibling;
+                const isActive = item.classList.contains('active');
+                
+                document.querySelectorAll('.faq-item').forEach(i => {
+                    i.classList.remove('active');
+                    i.querySelector('.faq-answer').style.maxHeight = null;
+                });
+
+                if (!isActive) {
+                    item.classList.add('active');
+                    answer.style.maxHeight = answer.scrollHeight + "px";
+                }
+            });
+        });
+
+        // Date Picker Validation (Disable past dates)
+        const dateInput = document.getElementById('bookDate');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+
+        // Form Validation & Submission
+        const form = document.getElementById('bookingForm');
+        const mobileInput = document.getElementById('mobile');
+        
+        mobileInput.addEventListener('input', function() {
+            const val = this.value;
+            const parent = this.parentElement;
+            if (val.length > 0 && !/^09\d{9}$/.test(val)) {
+                parent.classList.add('has-error');
+            } else {
+                parent.classList.remove('has-error');
+            }
+        });
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Basic validation check
+            let isValid = true;
+            
+            if (!/^09\d{9}$/.test(mobileInput.value)) {
+                mobileInput.parentElement.classList.add('has-error');
+                isValid = false;
+            }
+
+            if (isValid) {
+                const name = document.getElementById('fullName').value;
+                document.getElementById('successName').textContent = name.split(' ')[0];
+                
+                form.classList.add('hidden');
+                document.getElementById('bookingSuccess').classList.remove('hidden');
+                
+                // Confetti
+                fireConfetti();
+            }
+        });
+
+        function fireConfetti() {
+            const colors = ['#C2185B', '#D4A853', '#FBCFB0', '#FFF'];
+            for(let i=0; i<100; i++) {
+                const conf = document.createElement('div');
+                conf.className = 'confetti';
+                conf.style.left = Math.random() * 100 + 'vw';
+                conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                conf.style.animation = `fall ${Math.random() * 3 + 2}s linear forwards`;
+                document.body.appendChild(conf);
+                
+                setTimeout(() => conf.remove(), 5000);
+            }
+        }
+
+        // Add confetti animation dynamically
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes fall {
+                0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+                100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Intersection Observer for scroll animations
+        const observerOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    </script>
+</body>
+</html>
